@@ -55,6 +55,9 @@ collections:
   pages:
     output: true
     permalink: /:collection/:path/
+  layers:
+    output: true
+    permalink: /layers/:path:output_ext
 
 page_width: 800px
 

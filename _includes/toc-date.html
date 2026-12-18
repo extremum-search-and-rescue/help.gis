@@ -21,7 +21,7 @@
 
             {% for collection in site.collections %}
                 <!-- <p>{{ collection.label }}</p> -->
-                {% if collection.output %}
+                {% if collection.output and collection.label != "layers" %}
                     {% if collection.label == "posts" %}
                         {% assign reversed_posts = site[collection.label] | reverse %}
                     {% else %}
@@ -29,7 +29,7 @@
                     {% endif %}
 
                     {% for post in reversed_posts %}
-                        {% if page.url == post.url %}
+                        {% if page.url == post.url or (page.collection == "layers" and post.url == "/ui-maps-and-layers.html") %}
                         <li class="chapter active" data-level="1.2" data-path="{{site.baseurl}}{{post.url}}">
                         {% else %}
                         <li class="chapter" data-level="1.1" data-path="{{site.baseurl}}{{post.url}}">

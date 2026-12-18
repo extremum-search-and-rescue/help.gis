@@ -6,12 +6,16 @@
 
         {% if page.previous %}
             <link rel="prev" href="{{site.baseurl}}{{page.previous.url}}" />
+        {% elsif page.collection == "layers" %}
+            <link rel="prev" href="{{site.baseurl}}/ui-maps-and-layers.html" />
         {% else %}
             <link rel="prev" href="{{site.baseurl}}/" />
         {% endif %}
 
         {% if page.next %}
             <link rel="next" href="{{site.baseurl}}{{page.next.url}}" />
+        {% elsif page.collection == "layers" %}
+            <link rel="next" href="{{site.baseurl}}/ui-maps-and-layers.html" />
         {% endif %}
         
     </head>
@@ -40,6 +44,10 @@
                         <a href="{{site.baseurl}}{{page.previous.url}}" class="navigation navigation-prev navigation-unique" aria-label="Previous page: {{page.previous.title}}">
                             <i class="fa fa-angle-left"></i>
                         </a>
+                    {% elsif page.collection == "layers" %}
+                        <a href="{{site.baseurl}}/ui-maps-and-layers.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page: Карты и слои">
+                            <i class="fa fa-angle-left"></i>
+                        </a>
                     {% else %}
                         <a href="{{site.baseurl}}/" class="navigation navigation-prev navigation-unique" aria-label="Previous page: {{site.title}}">
                             <i class="fa fa-angle-left"></i>
@@ -48,6 +56,10 @@
 
                     {% if page.next %}
                         <a href="{{site.baseurl}}{{page.next.url}}" class="navigation navigation-next navigation-unique" aria-label="Next page: {{page.next.title}}">
+                            <i class="fa fa-angle-right"></i>
+                        </a>
+                    {% elsif page.collection == "layers" %}
+                        <a href="{{site.baseurl}}/ui-maps-and-layers.html" class="navigation navigation-next navigation-unique" aria-label="Next page: Карты и слои">
                             <i class="fa fa-angle-right"></i>
                         </a>
                     {% endif %}

@@ -12,6 +12,9 @@
         <div id="book-search-results">
             <div class="search-noresults">
                 <section class="normal markdown-section">
+                    {% if page.collection == "layers" %}
+                        <p><a href="{{ site.baseurl }}/ui-maps-and-layers.html">← Карты и слои</a></p>
+                    {% endif %}
                     {% if page.title %}
                         <h1 id="{{ page.id }}">{{ page.title | escape }}</h1>
                     {% else %}
